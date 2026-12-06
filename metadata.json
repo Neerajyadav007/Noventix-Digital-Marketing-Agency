@@ -1,0 +1,6 @@
+{
+  "name": "Noventix — Digital Marketing & Restaurant QR Menu",
+  "description": "Noventix helps Indian restaurants, cafes, and local businesses grow footfall and Google reviews with a QR menu, table ordering, and performance marketing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
