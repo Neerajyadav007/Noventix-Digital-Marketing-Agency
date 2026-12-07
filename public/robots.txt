@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://noventix.in/sitemap.xml
+Sitemap: https://noventix.ai.studio/sitemap.xml

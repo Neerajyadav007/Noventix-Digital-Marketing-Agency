@@ -28,7 +28,7 @@ export default function CaseStudiesPage({onNavigate}: CaseStudiesPageProps) {
             {activeStudy.tag} &middot; {activeStudy.city} &middot; {activeStudy.engagement}
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-            {activeStudy.client}: {activeStudy.headlineMetric}
+            {activeStudy.client}
           </h1>
         </div>
 

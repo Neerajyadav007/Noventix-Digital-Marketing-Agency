@@ -303,7 +303,7 @@ export default function ContactPage() {
                   <input
                     id="book-phone"
                     type="tel"
-                    placeholder="+91 98260 00000"
+                    placeholder="+91 96256 07864"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg"
@@ -318,7 +318,7 @@ export default function ContactPage() {
                 <input
                   id="book-biz"
                   type="text"
-                  placeholder="e.g. Kaveri Craft Roastery"
+                  placeholder="e.g. Your restaurant name"
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
                   className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg"

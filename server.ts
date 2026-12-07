@@ -1,5 +1,6 @@
 import express, {type Request, type Response} from 'express';
 import fs from 'fs/promises';
+import {existsSync} from 'node:fs';
 import path from 'path';
 import {fileURLToPath} from 'url';
 import crypto from 'crypto';
@@ -188,7 +189,7 @@ function getGeminiClient(): GoogleGenAI {
   });
 }
 
-const NOVENTIX_CHAT_INSTRUCTION = `You are the Noventix Growth & QR Menu Assistant for Noventix (noventix.in), a digital marketing agency and restaurant QR menu platform based in Jaipur, Rajasthan, serving Jaipur, Udaipur, Jodhpur, and clients across India.
+const NOVENTIX_CHAT_INSTRUCTION = `You are the Noventix Growth & QR Menu Assistant for Noventix (noventix.ai.studio), a digital marketing agency and restaurant QR menu platform based in Jaipur, India.
 
 Key facts you must stick to accurately:
 1. QR Menu Product: Helps restaurants, cafes, and cloud kitchens replace paper menus with a fast mobile browser menu (no app download), table-wise ordering to a counter screen (app.noventix.in), instant WhatsApp low-rating alerts, and a 100% Google-policy compliant review flow (every diner is invited to post on Google; 1–3 star taps also open a private manager feedback note).
@@ -198,7 +199,7 @@ Key facts you must stick to accurately:
    - Growth: ₹2,999/month + ₹5,999 one-time setup (unlimited tables, monthly Google Business Profile optimization, custom domain).
    - Add-ons: Printed Acrylic Standees (15 pack ₹2,400), On-Site Dish Photography in Jaipur (₹4,500), Extra Branch (₹799/mo), Bilingual Hindi + English menu (₹1,500).
 3. Agency Services: 01. Google Business Profile & Local SEO, 02. Social Media & Short-Form Reels, 03. Meta & Google Performance Ads, 04. Fast Mobile-First Websites.
-4. Contact: WhatsApp +91 98260 44120, email hello@noventix.in, Vaishali Nagar, Jaipur, Rajasthan.
+4. Contact: WhatsApp +91 96256 07864, email work.neeraj77@gmail.com, Jaipur, India.
 
 Style: Keep answers concise (2–4 sentences or short bullet points), warm, grounded, and jargon-free. Do not invent fake metrics or promise guaranteed rankings. When helpful, suggest trying the Live Demo (/demo) or booking a 15-minute call (/contact).`;
 
@@ -505,6 +506,13 @@ async function createApp() {
   } else {
     app.use(express.static(DIST_DIR, {index: false}));
     app.get('*', (_req: Request, res: Response) => {
+      const cleanPath = _req.path.replace(/\/+$/, '') || '/';
+      const prerendered = cleanPath === '/' ? '' : cleanPath.slice(1);
+      const candidate = path.join(DIST_DIR, prerendered, 'index.html');
+      if (prerendered && existsSync(candidate)) {
+        res.sendFile(candidate);
+        return;
+      }
       res.sendFile(path.join(DIST_DIR, 'index.html'));
     });
   }

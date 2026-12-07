@@ -7,6 +7,9 @@ interface ImageWithFallbackProps {
   className?: string;
   fallbackLabel?: string;
   loading?: 'eager' | 'lazy';
+  width?: number;
+  height?: number;
+  priority?: boolean;
 }
 
 export default function ImageWithFallback({
@@ -15,6 +18,9 @@ export default function ImageWithFallback({
   className = '',
   fallbackLabel = 'Noventix Visual',
   loading = 'lazy',
+  width,
+  height,
+  priority = false,
 }: ImageWithFallbackProps) {
   const [failed, setFailed] = useState(false);
 
@@ -36,6 +42,10 @@ export default function ImageWithFallback({
       src={src}
       alt={alt}
       loading={loading}
+      width={width}
+      height={height}
+      decoding="async"
+      fetchPriority={priority ? 'high' : undefined}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

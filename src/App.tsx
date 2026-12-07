@@ -36,9 +36,10 @@ function normalizePath(pathname: string): RoutePath {
   return VALID_PATHS.has(cleaned as RoutePath) ? (cleaned as RoutePath) : '/';
 }
 
-export default function App() {
+export default function App({ initialPath }: { initialPath?: RoutePath } = {}) {
   const [currentPath, setCurrentPath] = useState<RoutePath>(() =>
-    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/',
+    initialPath ??
+    (typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/'),
   );
 
   const navigate = (path: RoutePath) => {
@@ -61,7 +62,7 @@ export default function App() {
     const meta = ROUTE_META[currentPath] ?? ROUTE_META['/'];
     document.title = meta.title;
 
-    const canonicalUrl = `https://noventix.in${currentPath === '/' ? '/' : currentPath}`;
+    const canonicalUrl = `https://noventix.ai.studio${currentPath === '/' ? '/' : currentPath}`;
     const canonicalLink = document.querySelector('link[rel="canonical"]');
     if (canonicalLink) {
       canonicalLink.setAttribute('href', canonicalUrl);

@@ -33,7 +33,7 @@ export default function AboutPage({onNavigate}: AboutPageProps) {
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
             <a
-              href={buildWhatsAppLink('Hi Aarav, I read the Noventix story and want to talk about my business.')}
+              href={buildWhatsAppLink('Hi Noventix, I read the Noventix story and want to talk about my business.')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-slate-900 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap"
