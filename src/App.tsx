@@ -62,7 +62,7 @@ export default function App({ initialPath }: { initialPath?: RoutePath } = {}) {
     const meta = ROUTE_META[currentPath] ?? ROUTE_META['/'];
     document.title = meta.title;
 
-    const canonicalUrl = `https://noventix.ai.studio${currentPath === '/' ? '/' : currentPath}`;
+    const canonicalUrl = `https://noventix.netlify.app${currentPath === '/' ? '/' : currentPath}`;
     const canonicalLink = document.querySelector('link[rel="canonical"]');
     if (canonicalLink) {
       canonicalLink.setAttribute('href', canonicalUrl);

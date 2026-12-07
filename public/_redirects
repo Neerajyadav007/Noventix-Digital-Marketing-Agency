@@ -1,0 +1,2 @@
+# Canonical host: the www subdomain currently returns 404, so send it to the working host.
+https://www.noventix.netlify.app/*  https://noventix.netlify.app/:splat  301!

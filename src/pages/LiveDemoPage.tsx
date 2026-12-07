@@ -47,7 +47,7 @@ export default function LiveDemoPage() {
   const demoScanUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/demo?view=menu`
-      : 'https://noventix.ai.studio/demo';
+      : 'https://noventix.netlify.app/demo';
 
   const fetchCounterData = async () => {
     setLoadingCounter(true);

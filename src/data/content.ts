@@ -14,7 +14,7 @@ export type RoutePath =
 
 export const BRAND = {
   name: 'Noventix',
-  domain: 'noventix.ai.studio',
+  domain: 'noventix.netlify.app',
   appUrl: 'app.noventix.in',
   menuUrl: 'menu.noventix.in',
   email: 'work.neeraj77@gmail.com',

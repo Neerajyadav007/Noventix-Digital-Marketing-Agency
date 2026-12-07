@@ -4,7 +4,7 @@ import {renderToString} from 'react-dom/server';
 import App from '../src/App';
 import {ROUTE_META, type RoutePath} from '../src/data/content';
 
-const SITE_URL = 'https://noventix.ai.studio';
+const SITE_URL = 'https://noventix.netlify.app';
 
 const routes: RoutePath[] = [
   '/',
