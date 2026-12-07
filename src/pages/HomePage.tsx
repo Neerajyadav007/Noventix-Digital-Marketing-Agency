@@ -70,6 +70,7 @@ export default function HomePage({onNavigate}: HomePageProps) {
                   alt="Tabletop QR menu standee beside masala chai and sourdough toast in a modern Indian cafe"
                   fallbackLabel="Chai & Spice QR Standee Preview"
                   loading="eager"
+                  priority
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -79,27 +80,27 @@ export default function HomePage({onNavigate}: HomePageProps) {
           {/* Proof Strip (4-column KPI strip in full-width row below split) */}
           <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 border border-slate-200 bg-white rounded-xl divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
             <div className="p-5 sm:p-6">
-              <p className="font-mono tabular-nums text-2xl font-bold text-slate-900">48 hrs</p>
+              <p className="font-display text-2xl font-bold text-slate-900">No app</p>
               <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                Menu digitization &amp; QR launch turnaround
+                The menu opens in the phone browser
               </p>
             </div>
             <div className="p-5 sm:p-6">
-              <p className="font-mono tabular-nums text-2xl font-bold text-slate-900">+46</p>
+              <p className="font-display text-2xl font-bold text-slate-900">Every guest</p>
               <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                Google reviews added in 60-day bistro pilot
+                Invited to review on Google
               </p>
             </div>
             <div className="p-5 sm:p-6">
-              <p className="font-mono tabular-nums text-2xl font-bold text-slate-900">0%</p>
+              <p className="font-display text-2xl font-bold text-slate-900">Self-edit</p>
               <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                Per-order commission on table QR orders
+                Update prices and dishes yourself
               </p>
             </div>
             <div className="p-5 sm:p-6">
-              <p className="font-mono tabular-nums text-2xl font-bold text-slate-900">30 days</p>
+              <p className="font-display text-2xl font-bold text-slate-900">Jaipur</p>
               <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                Pilot period before long-term commitment
+                Service area
               </p>
             </div>
           </div>
@@ -226,7 +227,7 @@ export default function HomePage({onNavigate}: HomePageProps) {
                 You go live on tables immediately
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Guests scan the standee with any phone camera. Your menu loads in under 2 seconds on 4G, and repeat orders land right on your counter screen.
+                Guests scan the standee with any phone camera. The menu opens in the phone browser, and repeat orders land right on your counter screen.
               </p>
             </div>
 
@@ -248,10 +249,10 @@ export default function HomePage({onNavigate}: HomePageProps) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-              Measured outcomes from pilot partners &amp; clients
+              Case study template
             </h2>
             <p className="text-base text-slate-600">
-              Real operational changes documented during 45-to-90-day engagements.
+              Real results appear here only with written permission from the restaurant.
             </p>
           </div>
           <button

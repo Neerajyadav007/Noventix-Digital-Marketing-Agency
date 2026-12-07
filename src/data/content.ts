@@ -14,16 +14,16 @@ export type RoutePath =
 
 export const BRAND = {
   name: 'Noventix',
-  domain: 'noventix.in',
+  domain: 'noventix.ai.studio',
   appUrl: 'app.noventix.in',
   menuUrl: 'menu.noventix.in',
-  email: 'hello@noventix.in',
-  whatsappNumber: '919826044120',
-  whatsappDisplay: '+91 98260 44120',
-  city: 'Jaipur, Rajasthan',
-  serviceArea: 'Jaipur, Udaipur, Jodhpur & Pan-India remote onboarding',
-  founderName: 'Aarav Kulkarni',
-  founderRole: 'Founder, Noventix',
+  email: 'work.neeraj77@gmail.com',
+  whatsappNumber: '9625607864',
+  whatsappDisplay: '+91 96256 07864',
+  city: 'Jaipur',
+  serviceArea: 'Jaipur',
+  founderName: 'Neeraj',
+  founderRole: 'Founder and software developer',
 };
 
 export const IMAGES = {
@@ -40,65 +40,65 @@ export const ROUTE_META: Record<
   {title: string; description: string; whatsappMessage: string}
 > = {
   '/': {
-    title: 'Noventix — Restaurant QR Menu, Ordering & Digital Marketing',
+    title: 'Noventix — QR menus and digital marketing for restaurants',
     description:
-      'Grow restaurant Google reviews, table orders, and local footfall with Noventix. Try our live QR menu demo or talk to our team on WhatsApp.',
+      'QR menus, table ordering and Google reviews for restaurants, plus digital marketing for local businesses in India.',
     whatsappMessage:
       'Hi Noventix, I visited your homepage and want to learn how your QR menu or marketing services can help my business.',
   },
   '/qr-menu': {
-    title: 'QR Menu, Table Ordering & Google Reviews — Noventix',
+    title: 'QR Menu System for Restaurants — Noventix',
     description:
-      'Replace printed menus with a fast QR menu, WhatsApp table order alerts, and a compliant Google review flow for Indian restaurants and cafes.',
+      'QR menu, table ordering, Google review requests and WhatsApp order alerts for restaurants in India.',
     whatsappMessage:
       'Hi Noventix, I am interested in the 30-day pilot for the QR Menu and Google Review system for my restaurant.',
   },
   '/demo': {
-    title: 'Live QR Menu & Counter Demo — Noventix',
+    title: 'Live Demo — Noventix',
     description:
-      'Scan the QR code or test our sample cafe menu, Google rating flow, and view-only counter dashboard live in your browser.',
+      'Try the Noventix QR menu demo: scan the QR, browse a sample menu, leave a rating and see the counter dashboard.',
     whatsappMessage:
       'Hi Noventix, I just tried the Chai & Spice Bistro live demo and want a setup like this for my outlet.',
   },
   '/pricing': {
-    title: 'QR Menu Pricing in INR (Starter, Pro, Growth) — Noventix',
+    title: 'Pricing — Noventix QR Menu',
     description:
-      'Transparent monthly pricing in INR for the Noventix QR menu, table ordering, and review system. Start with a 30-day pilot.',
+      'Starter, Pro and Growth plans for the Noventix QR menu system, with monthly prices, setup fees and a full feature comparison.',
     whatsappMessage:
       'Hi Noventix, I reviewed your INR pricing plans and would like a quote for my restaurant.',
   },
   '/services': {
-    title: 'Digital Marketing Services for Local Businesses — Noventix',
+    title: 'Services — Noventix',
     description:
-      'Google Business Profile management, Instagram reels, Meta and Google ads, and fast websites built for Indian restaurants, clinics, and retail.',
+      'Social media management, Google Business Profile, performance ads and website development for restaurants and local businesses in India.',
     whatsappMessage:
       'Hi Noventix, I want to discuss digital marketing services (GBP, ads, or social media) for my business.',
   },
   '/case-studies': {
-    title: 'Pilot Results & Case Studies — Noventix',
+    title: 'Case Studies — Noventix',
     description:
-      'See how pilot restaurants and local businesses improved Google review velocity, table turnaround, and walk-in inquiries with Noventix.',
+      'Case study templates for Noventix. Real results appear here only with written permission from the restaurant.',
     whatsappMessage:
       'Hi Noventix, I read your pilot case studies and want to explore similar results for my outlet.',
   },
   '/blog': {
-    title: 'Restaurant Growth & Review Guides — Noventix Blog',
+    title: 'Blog — Noventix',
     description:
-      'Practical guides for Indian restaurant and cafe owners on earning Google reviews, replying to low ratings, and cutting menu print costs.',
+      'Practical notes for restaurant owners on Google reviews, QR menus and table ordering from Noventix.',
     whatsappMessage:
       'Hi Noventix, I read one of your blog guides and had a quick question for your team.',
   },
   '/about': {
-    title: 'About Noventix — Digital Marketing Agency in Jaipur, Rajasthan',
+    title: 'About — Noventix',
     description:
-      'Meet the founder and team behind Noventix digital marketing agency in Jaipur and our restaurant QR menu platform.',
+      'About Noventix: the QR menu system for restaurants and digital marketing for local businesses in India.',
     whatsappMessage:
       'Hi Noventix team, I read your story on the About page and would like to connect.',
   },
   '/contact': {
-    title: 'Contact & Book a Discovery Call — Noventix',
+    title: 'Contact — Noventix',
     description:
-      'Send an inquiry, book a 15-minute discovery call in IST, or message Noventix directly on WhatsApp.',
+      'Contact Noventix about the QR menu system or digital marketing. Send an enquiry or chat on WhatsApp.',
     whatsappMessage:
       'Hi Noventix, I would like to schedule a quick call to discuss my business requirements.',
   },
@@ -292,70 +292,22 @@ export interface CaseStudyItem {
 
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
-    slug: 'tamarind-table-bistro',
-    tag: 'Pilot Partner · QR Menu & Reviews',
-    client: 'The Tamarind Table',
+    slug: 'case-study-template',
+    tag: 'Template — not a real client',
     city: 'Jaipur',
-    engagement: '60-Day Pilot Program',
-    headlineMetric: '+46 Google Reviews in 60 Days',
+    engagement: 'TODO',
+    client: 'Restaurant case study',
+    headlineMetric: 'TODO: real result',
     image: IMAGES.caseBistro,
-    imageAlt: 'Guests dining at The Tamarind Table bistro with tabletop QR tents',
-    problem:
-      'A 14-table neighborhood bistro had only 38 Google reviews after 18 months because staff felt awkward asking tables to rate them, and laminated menus wore out every quarter.',
-    solution:
-      'Replaced printed menus with Noventix tabletop QR standees. After guests finished eating, the check-out screen invited everyone to share feedback, routing low ratings privately to the manager and inviting all diners to post on Google.',
+    imageAlt: 'Cafe table with a QR menu standee',
+    problem: 'TODO: what was going wrong before the QR menu and marketing work.',
+    solution: 'TODO: the menu, table QR codes, alerts and any marketing work that was set up.',
     outcomes: [
-      '46 new verified Google reviews added in 60 days (from 4.1 to 4.5 average)',
-      'Saved ₹7,200 in quarterly menu reprint costs when seasonal prices changed',
-      '5 private kitchen feedback alerts caught and resolved before becoming public complaints',
+      'TODO: a real result with the measurement period.',
+      'TODO: a second result with written evidence.',
     ],
-    quote:
-      'We stopped printing paper sheets every time a dish changed, and guests actually leave reviews without our captains begging at the table.',
-    quoteAuthor: 'Rohan Verma, Co-owner at The Tamarind Table (Pilot Partner)',
-  },
-  {
-    slug: 'kaveri-roastery-cafe',
-    tag: 'Pilot Partner · Table Ordering',
-    client: 'Kaveri Craft Roastery',
-    city: 'Pune',
-    engagement: '45-Day Pilot Program',
-    headlineMetric: '4.5 min Faster Rush-Hour Ordering',
-    image: IMAGES.caseRoastery,
-    imageAlt: 'Barista preparing coffee at Kaveri Craft Roastery beside countertop order tablet',
-    problem:
-      'On Saturday evenings, two floor staff struggled to take repeat beverage orders across outdoor seating, causing missed add-on orders and long waits for the bill.',
-    solution:
-      'Deployed Noventix Pro with table-numbered QR codes and a counter tablet view. Guests scanned to add cold brews or desserts directly without flagging down a server.',
-    outcomes: [
-      'Average repeat-order time dropped by ~4.5 minutes during Friday–Sunday peak hours',
-      '22% of weekend tables placed a second beverage or dessert order via QR',
-      'Staff trained in a single 25-minute afternoon walkthrough',
-    ],
-    quote:
-      'People sitting outside used to skip ordering a second coffee because no one saw their hand raised. Now the order hits our counter screen immediately.',
-    quoteAuthor: 'Meera Deshmukh, Manager at Kaveri Craft Roastery (Pilot Partner)',
-  },
-  {
-    slug: 'arogya-dental-care',
-    tag: 'Agency Client · Local SEO & Ads',
-    client: 'Arogya Dental & Implant Studio',
-    city: 'Jaipur',
-    engagement: '90-Day Marketing Retainer',
-    headlineMetric: '54 Direct Inquiries / Month',
-    image: IMAGES.studioWorkspace,
-    imageAlt: 'Noventix team reviewing local search and ad campaign performance',
-    problem:
-      'The clinic relied solely on word-of-mouth and had an outdated Google Business listing with wrong clinic hours and zero recent photos.',
-    solution:
-      'Rebuilt their Google Business Profile, added treatment-specific landing pages, and launched a 6 km radius Click-to-WhatsApp Meta campaign for dental checkups.',
-    outcomes: [
-      '54 qualified WhatsApp & phone inquiries per month by month 3',
-      'Google Maps direction requests grew from 42 to 138 per month',
-      'Every lead tracked in a shared sheet with clear cost-per-booking',
-    ],
-    quote:
-      'Noventix gave us plain weekly numbers—how many people called, how many messaged on WhatsApp, and what it cost. No confusing marketing jargon.',
-    quoteAuthor: 'Dr. Siddharth Joshi, Founder at Arogya Dental Studio',
+    quote: 'TODO: a short quote approved in writing by the restaurant owner.',
+    quoteAuthor: 'TODO: name and role',
   },
 ];
 
@@ -375,9 +327,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'get-more-google-reviews-without-breaking-policy',
     category: 'Google Reviews',
-    title: 'How Indian Restaurants Can Get More 5-Star Google Reviews Without Breaking Policy',
+    title: 'How Indian Restaurants Can Get More Google Reviews Without Breaking Policy',
     excerpt:
-      'Why review gating gets profiles suspended, and the simple table-side feedback flow that earns steady Google reviews honestly.',
+      'Why review gating is against Google policy, and the simple table-side feedback flow that invites every guest to review.',
     readTime: '4 min read',
     publishedDate: 'November 2026',
     image: IMAGES.blogReviews,
@@ -386,7 +338,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Why "Only Send Happy Guests to Google" Backfires',
         paragraphs: [
-          'Many restaurants ask software tools to hide the Google Review button from anyone who taps 1, 2, or 3 stars. Google explicitly prohibits this practice (known as review gating) and can strip dozens of reviews or suspend your Business Profile.',
+          'Many restaurants ask software tools to hide the Google Review button from anyone who taps 1, 2, or 3 stars. Review gating is against Google policy, so every guest should see the review button.',
         ],
       },
       {
@@ -399,7 +351,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Timing Matters More Than Discounts',
         paragraphs: [
-          'Never offer free desserts for 5-star reviews—that violates Google policy too. Instead, place the review prompt right on the table QR standee or bill folder while the meal is fresh in their mind. Two taps from table QR to Google takes under 15 seconds.',
+          'Instead, place the review prompt on the table QR standee or bill folder while the meal is fresh in the guest\'s mind. One scan is enough to reach the review link.',
         ],
       },
     ],
@@ -418,7 +370,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Remember Who You Are Writing For',
         paragraphs: [
-          'When an unfair 1-star review lands, it is tempting to argue. Keep in mind you are not trying to win an argument with that one diner—you are showing the next 500 people searching your restaurant how you handle problems.',
+          'When an unfair 1-star review lands, it is tempting to argue. Remember you are not trying to win an argument with one diner—you are showing future guests how you handle problems.',
         ],
       },
       {
@@ -449,19 +401,19 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'The Hidden Cost of Paper Menus',
         paragraphs: [
-          'For a 15-table cafe, printing 25 laminated booklets costs roughly ₹4,500 to ₹6,500 per print run. Whenever dairy prices rise, a seasonal drink launches, or two items go out of stock, owners either stick ugly white correction tape over prices or reprint the entire batch.',
+          'A print run costs money at every price change, and laminated menus wear out with daily use. A digital menu can be updated without reprinting.',
         ],
       },
       {
         heading: 'What Guests Actually Dislike About Bad QR Menus',
         paragraphs: [
-          'Diners do not hate QR menus—they hate pinch-zooming a slow 14 MB PDF on weak indoor 4G. A proper mobile menu loads in under a second, shows clear veg/non-veg icons, lets guests filter by Beverages or Snacks, and works smoothly on ₹8,000 Android phones.',
+          'Diners do not dislike QR menus; they dislike slow menus that are hard to read on a phone. A mobile menu should show clear veg/non-veg marks and simple categories, and it should open in the browser without an app.',
         ],
       },
       {
         heading: 'Keep 3 Printed Copies for Older Guests',
         paragraphs: [
-          'We always advise pilot partners to keep 3 clean printed menus behind the counter for senior citizens or anyone whose phone battery died. Combining QR for 90% of tables with 3 backup booklets gives you the best of both worlds.',
+          'The QR menu can sit alongside your printed menu while guests get used to it. You do not have to remove paper on day one.',
         ],
       },
     ],
@@ -470,28 +422,24 @@ export const BLOG_POSTS: BlogPost[] = [
 
 export const HOME_FAQS = [
   {
-    q: 'Do my customers need to download an app to scan the QR menu?',
-    a: 'No. Any phone camera or Google Lens opens your menu directly in the mobile browser in under 2 seconds—no app download, no login, and no pinch-zooming PDFs.',
+    q: 'Do guests need to download an app?',
+    a: 'No. They scan the QR code and the menu opens in their phone browser.',
   },
   {
-    q: 'What if some older guests prefer a paper menu or verbal ordering?',
-    a: 'Your staff can always take verbal orders as usual and keep 2–3 printed menus at the counter. The QR menu handles 85–90% of tables who prefer browsing photos and ordering faster on their phones.',
+    q: 'Do we have to stop using printed menus?',
+    a: 'No. The QR menu can sit alongside your printed menu while guests get used to it.',
   },
   {
-    q: 'How does the Google review flow stay compliant with Google rules?',
-    a: 'We never block or hide the Google review link from anyone. Every diner is invited to leave a public Google review, while 1–3 star taps also open a private feedback box that sends an instant alert to your WhatsApp so you can resolve issues on the spot.',
+    q: 'What happens when a guest has a bad experience?',
+    a: 'Every guest sees the Google review button. If they rate low, they can also send private feedback that goes straight to the manager.',
   },
   {
-    q: 'How long does setup take and do you train our staff?',
-    a: 'Send us your existing menu PDF or photos on WhatsApp. We digitize your menu, design your table QR artwork, and run a 25-minute training call with your counter staff within 48 hours.',
+    q: 'Can we update prices and dishes ourselves?',
+    a: 'Yes. Every plan includes the self-edit menu panel.',
   },
   {
-    q: 'Can we start with the QR Menu first and add digital marketing later?',
-    a: 'Yes. Many restaurants start with the 30-day QR Menu pilot to fix table ordering and reviews, then add Google Business Profile care or local Instagram reels once they see steady traction.',
-  },
-  {
-    q: 'How do payments and GST work?',
-    a: 'All plans are billed in INR via GST invoice or UPI payment link. Prices listed exclude 18% GST. There are no hidden per-order commissions.',
+    q: 'Do you work with cafes and cloud kitchens?',
+    a: 'Yes. The system is built for restaurants, cafes and cloud kitchens, and our marketing services are for local businesses too.',
   },
 ];
 

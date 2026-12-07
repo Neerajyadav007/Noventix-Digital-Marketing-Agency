@@ -236,7 +236,7 @@ export default function NoventixChatbot({currentPath, onNavigate}: NoventixChatb
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        aria-label={open ? 'Close Noventix Assistant' : 'Open Noventix Assistant'}
+        aria-label={open ? 'Close assistant — Noventix AI' : 'Ask AI — open Noventix Assistant'}
         className="nvx-cta-btn inline-flex items-center gap-2 h-11 px-4 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-slate-900 whitespace-nowrap cursor-pointer"
       >
         {open ? (

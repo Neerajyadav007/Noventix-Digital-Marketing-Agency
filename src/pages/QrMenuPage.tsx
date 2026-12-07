@@ -186,7 +186,7 @@ export default function QrMenuPage({onNavigate}: QrMenuPageProps) {
             <ul className="space-y-3 text-sm text-slate-700">
               <li className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Mobile-first menu loads in under 2 seconds with veg/non-veg filters</span>
+                <span>Mobile-first menu with veg/non-veg filters and a self-edit panel</span>
               </li>
               <li className="flex items-start gap-2">
                 <Check className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" aria-hidden="true" />
