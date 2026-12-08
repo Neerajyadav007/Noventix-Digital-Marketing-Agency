@@ -26,7 +26,7 @@ export default function Footer({onNavigate}: FooterProps) {
               {BRAND.name}
             </a>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Digital marketing agency and restaurant QR menu platform helping local businesses earn more reviews, orders, and walk-ins.
+              Web development, application development, automation and digital marketing for local businesses in India.
             </p>
             <p className="text-xs text-slate-500">{BRAND.city}</p>
           </div>

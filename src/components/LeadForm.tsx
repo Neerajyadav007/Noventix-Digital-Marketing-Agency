@@ -11,19 +11,19 @@ interface LeadFormProps {
 }
 
 const NEED_OPTIONS = [
-  'QR Menu & Google Reviews (30-Day Pilot)',
-  'QR Menu + Table Ordering (Pro)',
+  'Web development',
+  'Application development',
+  'Automation',
+  'Digital marketing',
   'Google Business Profile & Local SEO',
-  'Social Media & Reels Production',
-  'Meta / Google Performance Ads',
-  'Business Website Redesign',
+  'QR Menu (for restaurants)',
 ];
 
 export default function LeadForm({
   sourcePage,
-  defaultNeed = 'QR Menu & Google Reviews (30-Day Pilot)',
+  defaultNeed = 'Web development',
   heading = 'Request a Setup or Quote',
-  subheading = 'Share your details and our team will reach out on WhatsApp within 2 business hours.',
+  subheading = 'Share your details and we will call you back.',
   submitLabel = 'Send Inquiry',
 }: LeadFormProps) {
   const [name, setName] = useState('');

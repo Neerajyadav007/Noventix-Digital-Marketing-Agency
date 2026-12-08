@@ -12,10 +12,11 @@ const TIME_SLOTS = [
 ];
 
 const TOPICS = [
-  'QR Menu & 30-Day Pilot',
-  'QR Menu + Table Ordering (Pro)',
-  'Google Business Profile & Ads',
-  'Website & Social Media Retainer',
+  'Web development',
+  'Application development',
+  'Automation',
+  'Digital marketing',
+  'QR Menu (for restaurants)',
 ];
 
 export default function ContactPage() {

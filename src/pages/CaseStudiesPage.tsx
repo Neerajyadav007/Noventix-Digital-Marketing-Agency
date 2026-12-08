@@ -100,7 +100,7 @@ export default function CaseStudiesPage({onNavigate}: CaseStudiesPageProps) {
           Real outcomes from local restaurants and clinics
         </h1>
         <p className="text-base text-slate-600 leading-relaxed">
-          Documented metrics from our early QR menu pilot partners and agency retainer clients.
+          Real results appear here only with written permission from the restaurant.
         </p>
       </div>
 

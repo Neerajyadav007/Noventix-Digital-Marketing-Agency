@@ -20,7 +20,7 @@ const STARTER_PROMPTS = [
 
 const INITIAL_GREETING: ChatMessage = {
   role: 'model',
-  text: 'Hi! I am the Noventix assistant. Ask me about our Jaipur-built QR menu plans, 30-day restaurant pilot, or digital marketing services.',
+  text: 'Hi! I am the Noventix assistant. Ask me about our web development, applications, automation, digital marketing and QR menu services.',
 };
 
 export default function NoventixChatbot({currentPath, onNavigate}: NoventixChatbotProps) {

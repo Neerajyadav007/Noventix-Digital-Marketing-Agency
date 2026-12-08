@@ -12,13 +12,13 @@ export default function ServicesPage({onNavigate}: ServicesPageProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-6 space-y-4">
           <p className="text-sm font-medium text-blue-700">
-            Noventix Agency &middot; Local Growth Retainers
+            Noventix &middot; Web, apps, automation and marketing
           </p>
           <h1 className="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold tracking-tight text-slate-900">
-            Digital marketing built around real phone calls and walk-ins
+            Websites, applications, automation and marketing that fit your business
           </h1>
           <p className="text-base text-slate-600 leading-relaxed">
-            For restaurants, clinics, salons, coaching institutes, and local retail stores that want clear weekly numbers—not agency jargon or vanity likes.
+            For local businesses that want a clear website, useful tools, less manual work and steady enquiries.
           </p>
           <div className="pt-1 flex flex-wrap gap-3">
             <button
@@ -26,7 +26,7 @@ export default function ServicesPage({onNavigate}: ServicesPageProps) {
               onClick={() => onNavigate('/contact')}
               className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
-              <span>Request Marketing Audit</span>
+              <span>Request a callback</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>

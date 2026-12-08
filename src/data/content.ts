@@ -40,11 +40,11 @@ export const ROUTE_META: Record<
   {title: string; description: string; whatsappMessage: string}
 > = {
   '/': {
-    title: 'Noventix — QR menus and digital marketing for restaurants',
+    title: 'Noventix — Web, app and automation services in Jaipur',
     description:
-      'QR menus, table ordering and Google reviews for restaurants, plus digital marketing for local businesses in India.',
+      'Web development, application development, automation and digital marketing for local businesses in India.',
     whatsappMessage:
-      'Hi Noventix, I visited your homepage and want to learn how your QR menu or marketing services can help my business.',
+      'Hi Noventix, I want to know about your web, app, automation and marketing services.',
   },
   '/qr-menu': {
     title: 'QR Menu System for Restaurants — Noventix',
@@ -68,9 +68,9 @@ export const ROUTE_META: Record<
       'Hi Noventix, I reviewed your INR pricing plans and would like a quote for my restaurant.',
   },
   '/services': {
-    title: 'Services — Noventix',
+    title: 'Services — Noventix Web, Apps and Automation',
     description:
-      'Social media management, Google Business Profile, performance ads and website development for restaurants and local businesses in India.',
+      'Web development, application development, automation and digital marketing for local businesses in India.',
     whatsappMessage:
       'Hi Noventix, I want to discuss digital marketing services (GBP, ads, or social media) for my business.',
   },
@@ -206,6 +206,49 @@ export const PRICING_ADDONS = [
   {name: 'Hindi + English Bilingual Menu Setup', price: '₹1,500 one-time'},
 ];
 
+export interface HomeService {
+  id: 'web' | 'app' | 'automation' | 'marketing';
+  title: string;
+  description: string;
+  included: string[];
+  whatsappMessage: string;
+}
+
+export const HOME_SERVICES: HomeService[] = [
+  {
+    id: 'web',
+    title: 'Web development',
+    description:
+      'Mobile-first websites that answer what you do, what you offer and how to contact you.',
+    included: ['Page design and build', 'Contact and WhatsApp links', 'Basic SEO setup'],
+    whatsappMessage: 'Hi Noventix, I want to know about website development.',
+  },
+  {
+    id: 'app',
+    title: 'Application development',
+    description:
+      'Applications built around how your business works, not a template you have to adapt to.',
+    included: ['Scope and planning', 'Build and testing', 'Launch and handover'],
+    whatsappMessage: 'Hi Noventix, I want to know about application development.',
+  },
+  {
+    id: 'automation',
+    title: 'Automation',
+    description:
+      'Set up the repetitive steps that slow your team down, so they can spend time with customers.',
+    included: ['Process review', 'Workflow setup', 'Handover and support'],
+    whatsappMessage: 'Hi Noventix, I want to know about automation for my business.',
+  },
+  {
+    id: 'marketing',
+    title: 'Digital marketing',
+    description:
+      'Google Business Profile, social media, ads and local search for businesses that want more enquiries.',
+    included: ['Google Business Profile', 'Social media and ads', 'Monthly reporting'],
+    whatsappMessage: 'Hi Noventix, I want to know about your digital marketing services.',
+  },
+];
+
 export interface ServiceItem {
   number: string;
   title: string;
@@ -263,14 +306,46 @@ export const AGENCY_SERVICES: ServiceItem[] = [
     title: 'Fast Websites & Landing Pages',
     audience: 'For SMBs upgrading from slow template sites or Linktrees',
     description:
-      'Mobile-first websites engineered to load under 2.5 seconds on 4G Android phones, wired directly to WhatsApp and call booking.',
+      'Mobile-first websites wired directly to WhatsApp and call booking.',
     included: [
       'Clean mobile-first design with clear pricing & services',
       'Lead forms connected to email and spreadsheet/database',
       'Technical SEO setup (titles, schema, sitemap, Search Console)',
       'Analytics tracking for button clicks and form leads',
     ],
-    outcome: 'A clear front door that answers what you do and what it costs in 10 seconds.',
+    outcome: 'A clear front door that answers what you do and how to contact you.',
+  },
+  {
+    number: '05',
+    title: 'Web Development',
+    audience: 'For local businesses that need a clear, fast website',
+    description:
+      'We design and build mobile-first websites with clear service pages and working contact links.',
+    included: [
+      'Page design and build',
+      'Mobile-first layout and clear copy',
+      'Contact and WhatsApp links',
+      'Basic SEO setup',
+    ],
+    outcome: 'A website that answers what you do and how to reach you.',
+  },
+  {
+    number: '06',
+    title: 'Application Development',
+    audience: 'For businesses that need a tool built around their own workflow',
+    description:
+      'We scope, build and test applications that fit how your team actually works.',
+    included: ['Scope and planning', 'Build and testing', 'Launch and handover'],
+    outcome: 'One place for the work your team does every day.',
+  },
+  {
+    number: '07',
+    title: 'Automation',
+    audience: 'For teams repeating the same manual steps every day',
+    description:
+      'We review your process and set up automations for the repetitive parts of it.',
+    included: ['Process review', 'Workflow setup', 'Handover and support'],
+    outcome: 'Fewer manual steps between an enquiry and a reply.',
   },
 ];
 
@@ -422,24 +497,24 @@ export const BLOG_POSTS: BlogPost[] = [
 
 export const HOME_FAQS = [
   {
-    q: 'Do guests need to download an app?',
-    a: 'No. They scan the QR code and the menu opens in their phone browser.',
+    q: 'What services does Noventix offer?',
+    a: 'Web development, application development, automation, and digital marketing such as Google Business Profile, social media, ads and local search.',
   },
   {
-    q: 'Do we have to stop using printed menus?',
-    a: 'No. The QR menu can sit alongside your printed menu while guests get used to it.',
+    q: 'Do you work with businesses outside Jaipur?',
+    a: 'Noventix is based in Jaipur and works with local businesses across India.',
   },
   {
-    q: 'What happens when a guest has a bad experience?',
-    a: 'Every guest sees the Google review button. If they rate low, they can also send private feedback that goes straight to the manager.',
+    q: 'Can you build a website or application for my business?',
+    a: 'Yes. We build mobile-first websites and applications around what your business needs.',
   },
   {
-    q: 'Can we update prices and dishes ourselves?',
-    a: 'Yes. Every plan includes the self-edit menu panel.',
+    q: 'How does automation help a small team?',
+    a: 'It takes over repetitive steps so your team can spend more time with customers.',
   },
   {
-    q: 'Do you work with cafes and cloud kitchens?',
-    a: 'Yes. The system is built for restaurants, cafes and cloud kitchens, and our marketing services are for local businesses too.',
+    q: 'Is the QR menu system still available?',
+    a: 'Yes. The QR menu system is available separately for restaurants, cafes and cloud kitchens.',
   },
 ];
 

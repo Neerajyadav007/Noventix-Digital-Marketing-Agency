@@ -1,9 +1,10 @@
 import {useState} from 'react';
-import {ArrowRight, ChevronDown, MessageCircle, QrCode, TrendingUp} from 'lucide-react';
+import {ArrowRight, AppWindow, Check, ChevronDown, Code2, Megaphone, MessageCircle, QrCode, Workflow} from 'lucide-react';
 import {
   BRAND,
   CASE_STUDIES,
   HOME_FAQS,
+  HOME_SERVICES,
   IMAGES,
   buildWhatsAppLink,
   type RoutePath,
@@ -14,6 +15,13 @@ import LeadForm from '../components/LeadForm';
 interface HomePageProps {
   onNavigate: (path: RoutePath) => void;
 }
+
+const serviceIcons = {
+  web: Code2,
+  app: AppWindow,
+  automation: Workflow,
+  marketing: Megaphone,
+};
 
 export default function HomePage({onNavigate}: HomePageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -26,28 +34,28 @@ export default function HomePage({onNavigate}: HomePageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6 py-2">
               <p className="text-sm font-medium text-blue-700">
-                Noventix &middot; Jaipur, Rajasthan &amp; Pan-India Restaurant Growth
+                Noventix &middot; Web, apps, automation and marketing
               </p>
               <h1 className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-bold tracking-tight text-slate-900 leading-[1.1]">
-                More Google reviews, faster table orders, and steady local walk-ins.
+                Websites, apps and automation that help local businesses grow.
               </h1>
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                We help restaurants, cafes, and local businesses in Jaipur and across India turn everyday footfall into verified Google reviews, faster table service, and measurable inquiries.
+                We build websites and applications, set up automation for repetitive work, and run digital marketing that brings enquiries.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
-                  onClick={() => onNavigate('/demo')}
+                  onClick={() => document.getElementById('services')?.scrollIntoView({behavior: 'smooth'})}
                   className="group inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 active:scale-[0.985] rounded-lg transition-all duration-150 whitespace-nowrap cursor-pointer"
                 >
-                  <span>See live demo</span>
+                  <span>See services</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
                 </button>
 
                 <a
                   href={buildWhatsAppLink(
-                    'Hi Noventix, I visited your homepage and want to try the QR menu demo or discuss marketing in Jaipur.',
+                    'Hi Noventix, I want to know about your web, app, automation and marketing services.',
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -58,17 +66,14 @@ export default function HomePage({onNavigate}: HomePageProps) {
                 </a>
               </div>
 
-              <p className="text-xs text-slate-500">
-                Starts at ₹999/month + GST &middot; 30-day pilot program for restaurants &amp; cafes
-              </p>
             </div>
 
             <div className="lg:col-span-6">
               <div className="h-64 sm:h-80 lg:h-full rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                 <ImageWithFallback
-                  src={IMAGES.heroQr}
-                  alt="Tabletop QR menu standee beside masala chai and sourdough toast in a modern Indian cafe"
-                  fallbackLabel="Chai & Spice QR Standee Preview"
+                  src={IMAGES.studioWorkspace}
+                  alt="Noventix team reviewing websites, ads and local search work"
+                  fallbackLabel="Noventix Digital Services"
                   loading="eager"
                   priority
                   className="w-full h-full object-cover"
@@ -80,133 +85,118 @@ export default function HomePage({onNavigate}: HomePageProps) {
           {/* Proof Strip (4-column KPI strip in full-width row below split) */}
           <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 border border-slate-200 bg-white rounded-xl divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
             <div className="p-5 sm:p-6">
-              <p className="font-display text-2xl font-bold text-slate-900">No app</p>
+              <p className="font-display text-2xl font-bold text-slate-900">Websites</p>
               <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                The menu opens in the phone browser
+                Mobile-first pages that answer what you do
               </p>
             </div>
             <div className="p-5 sm:p-6">
-              <p className="font-display text-2xl font-bold text-slate-900">Every guest</p>
+              <p className="font-display text-2xl font-bold text-slate-900">Apps</p>
               <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                Invited to review on Google
+                Built around how your team works
               </p>
             </div>
             <div className="p-5 sm:p-6">
-              <p className="font-display text-2xl font-bold text-slate-900">Self-edit</p>
+              <p className="font-display text-2xl font-bold text-slate-900">Automation</p>
               <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                Update prices and dishes yourself
+                Fewer manual steps in your day
               </p>
             </div>
             <div className="p-5 sm:p-6">
-              <p className="font-display text-2xl font-bold text-slate-900">Jaipur</p>
+              <p className="font-display text-2xl font-bold text-slate-900">Marketing</p>
               <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                Service area
+                Local search, social and ads
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Two Core Offers */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+      {/* 2. Services */}
+      <section id="services" className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8 scroll-mt-6">
         <div className="max-w-2xl space-y-2">
           <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-            Two practical ways we help local businesses grow
+            Services for the work behind your business
           </h2>
           <p className="text-base text-slate-600">
-            Start with our QR menu and review product for your dining room, or partner with our agency team for local search, reels, and ads.
+            Websites, applications, automation and the marketing that brings people to them.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Offer 1: QR Menu Product (wider emphasis) */}
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-xs font-medium text-blue-700">
-                  Product &middot; For Restaurants, Cafes &amp; Cloud Kitchens
-                </span>
-                <QrCode className="w-5 h-5 text-blue-700 shrink-0" aria-hidden="true" />
-              </div>
-              <h3 className="font-display text-2xl font-bold text-slate-900">
-                QR Menu, Table Ordering &amp; Google Review Flow
-              </h3>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Guests scan the table standee, browse a fast mobile menu without installing an app, place add-on orders to your counter screen, and get invited to leave a Google review—while low ratings alert your WhatsApp privately first.
-              </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-700 pt-1">
-                <li>&bull; Edit dishes &amp; prices in seconds</li>
-                <li>&bull; Compliant Google review workflow</li>
-                <li>&bull; Table-wise counter dashboard</li>
-                <li>&bull; Instant WhatsApp low-rating alerts</li>
-              </ul>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {HOME_SERVICES.map((service) => {
+            const Icon = serviceIcons[service.id];
+            return (
+              <article
+                key={service.id}
+                className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between space-y-6"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-xs font-medium text-blue-700">Noventix &middot; Services</span>
+                    <Icon className="w-5 h-5 text-blue-700 shrink-0" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-display text-2xl font-bold text-slate-900">{service.title}</h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{service.description}</p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700 pt-1">
+                    {service.included.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <Check className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-            <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('/qr-menu')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
-              >
-                <span>Explore QR Menu</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/pricing')}
-                className="inline-flex items-center px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
-              >
-                View INR Pricing
-              </button>
-            </div>
+                <div className="pt-4 border-t border-slate-200">
+                  <a
+                    href={buildWhatsAppLink(service.whatsappMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800"
+                  >
+                    <span>Ask about {service.title.toLowerCase()}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-xs font-medium text-blue-700 flex items-center gap-2">
+              <QrCode className="w-4 h-4" aria-hidden="true" />
+              For restaurants and cafes
+            </p>
+            <h3 className="font-display text-lg font-bold text-slate-900">
+              Need a QR menu as well?
+            </h3>
+            <p className="text-sm text-slate-600">
+              The QR menu, table ordering and review flow are available separately.
+            </p>
           </div>
-
-          {/* Offer 2: Agency Services */}
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-xs font-medium text-slate-500">
-                  Agency &middot; For Clinics, Salons, Retail &amp; Hospitality
-                </span>
-                <TrendingUp className="w-5 h-5 text-slate-700 shrink-0" aria-hidden="true" />
-              </div>
-              <h3 className="font-display text-2xl font-bold text-slate-900">
-                Local Digital Marketing Services
-              </h3>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Straightforward marketing retainers built around phone calls, Google Maps directions, and WhatsApp inquiries—not vanity impressions.
-              </p>
-              <ul className="space-y-2 text-sm text-slate-700 pt-1">
-                <li>01. Google Business Profile &amp; Local SEO</li>
-                <li>02. Social Media &amp; Short-Form Reels</li>
-                <li>03. Meta &amp; Google Performance Ads</li>
-                <li>04. Fast Mobile-First Business Websites</li>
-              </ul>
-            </div>
-
-            <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('/services')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-900 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
-              >
-                <span>View All Services</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('/qr-menu')}
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-900 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg whitespace-nowrap cursor-pointer"
+          >
+            <span>Explore the QR menu</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
       </section>
 
-      {/* 3. How It Works (3 steps) */}
+      {/* 3. How we work */}
       <section className="bg-white border-y border-slate-200 py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="max-w-2xl space-y-2">
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-              How the 30-day restaurant pilot works
+              How we work with you
             </h2>
             <p className="text-base text-slate-600">
-              Zero technical work for your team. Send your menu on WhatsApp and go live across your tables within 48 hours.
+              A clear process from the first conversation to launch, whatever service you need.
             </p>
           </div>
 
@@ -214,30 +204,30 @@ export default function HomePage({onNavigate}: HomePageProps) {
             <div className="border border-slate-200 rounded-xl p-6 space-y-3 bg-slate-50/50">
               <p className="font-mono tabular-nums text-sm font-semibold text-blue-700">01</p>
               <h3 className="font-display text-lg font-bold text-slate-900">
-                We set up your menu &amp; table QRs
+                We talk about the goal
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Share your current menu PDF or photos. We upload every item, set veg/non-veg tags, generate table-numbered QR artwork, and train your counter staff in 25 minutes.
+                Tell us what is slowing the business down. We suggest the service that fits first.
               </p>
             </div>
 
             <div className="border border-slate-200 rounded-xl p-6 space-y-3 bg-slate-50/50">
               <p className="font-mono tabular-nums text-sm font-semibold text-blue-700">02</p>
               <h3 className="font-display text-lg font-bold text-slate-900">
-                You go live on tables immediately
+                We scope and build
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Guests scan the standee with any phone camera. The menu opens in the phone browser, and repeat orders land right on your counter screen.
+                We plan the work, build the website, application or automation, and set up the marketing.
               </p>
             </div>
 
             <div className="border border-slate-200 rounded-xl p-6 space-y-3 bg-slate-50/50">
               <p className="font-mono tabular-nums text-sm font-semibold text-blue-700">03</p>
               <h3 className="font-display text-lg font-bold text-slate-900">
-                You get reviews &amp; private alerts
+                We launch and report
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                After dining, guests tap to rate their meal. Every diner gets a direct Google Review link, while 1–3 star feedback also triggers an instant WhatsApp alert to the owner.
+                We go live, then share what is happening in plain language.
               </p>
             </div>
           </div>
@@ -308,7 +298,7 @@ export default function HomePage({onNavigate}: HomePageProps) {
                 Common questions from owners
               </h2>
               <p className="text-base text-slate-600">
-                Straight answers about setup, Google review rules, staff training, and billing.
+                Straight answers about our services, where we work and how we build.
               </p>
             </div>
 
@@ -349,7 +339,7 @@ export default function HomePage({onNavigate}: HomePageProps) {
                 onClick={() => onNavigate('/blog')}
                 className="font-semibold text-blue-700 hover:text-blue-800 cursor-pointer"
               >
-                Read restaurant growth guides &rarr;
+                Read our guides &rarr;
               </button>
               <button
                 type="button"
@@ -364,9 +354,9 @@ export default function HomePage({onNavigate}: HomePageProps) {
           <div className="lg:col-span-5">
             <LeadForm
               sourcePage="/"
-              heading="Start your 30-day pilot"
-              subheading="Want a sample menu built for your restaurant, or a local marketing audit? Leave your number below."
-              submitLabel="Request Free Setup Call"
+              heading="Tell us what you need"
+              subheading="Leave your number and we will call you back about the service you are looking for."
+              submitLabel="Request a callback"
             />
           </div>
         </div>
