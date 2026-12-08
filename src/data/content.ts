@@ -6,6 +6,7 @@ export type RoutePath =
   | '/services'
   | '/case-studies'
   | '/blog'
+  | `/blog/${string}`
   | '/about'
   | '/contact'
   | '/privacy'
@@ -36,7 +37,7 @@ export const IMAGES = {
 };
 
 export const ROUTE_META: Record<
-  RoutePath,
+  string,
   {title: string; description: string; whatsappMessage: string}
 > = {
   '/': {
@@ -656,6 +657,14 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
   },
 ];
+
+for (const post of BLOG_POSTS) {
+  ROUTE_META[`/blog/${post.slug}`] = {
+    title: `${post.title} — Noventix`,
+    description: post.excerpt,
+    whatsappMessage: `Hi Noventix, I read your guide "${post.title}" and have a question.`,
+  };
+}
 
 export const HOME_BLOG_SLUGS = [
   'what-is-digital-marketing',

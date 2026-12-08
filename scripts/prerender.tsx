@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {renderToString} from 'react-dom/server';
 import App from '../src/App';
-import {ROUTE_META, type RoutePath} from '../src/data/content';
+import {BLOG_POSTS, ROUTE_META, type RoutePath} from '../src/data/content';
 
 const SITE_URL = 'https://noventix.netlify.app';
 
@@ -19,6 +19,7 @@ const routes: RoutePath[] = [
   '/privacy',
   '/terms',
   '/refund-policy',
+  ...BLOG_POSTS.map((post) => `/blog/${post.slug}` as RoutePath),
 ];
 
 function escapeHtml(value: string): string {
@@ -63,6 +64,22 @@ function applyRouteMeta(html: string, route: RoutePath): string {
           item: `${SITE_URL}/${parts.slice(0, index + 1).join('/')}`,
         })),
       });
+    }
+
+    if (route.startsWith('/blog/')) {
+      const slug = route.slice('/blog/'.length);
+      const post = BLOG_POSTS.find((item) => item.slug === slug);
+      if (post) {
+        data['@graph'].push({
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.excerpt,
+          mainEntityOfPage: canonical,
+          url: canonical,
+          author: {'@type': 'Organization', name: 'Noventix'},
+          publisher: {'@type': 'Organization', name: 'Noventix'},
+        });
+      }
     }
 
     const json = JSON.stringify(data).replace(/</g, '\\u003c');

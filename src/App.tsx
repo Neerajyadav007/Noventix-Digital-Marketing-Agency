@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {ROUTE_META, type RoutePath} from './data/content';
+import {BLOG_POSTS, ROUTE_META, type RoutePath} from './data/content';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
@@ -33,6 +33,10 @@ const VALID_PATHS = new Set<RoutePath>([
 
 function normalizePath(pathname: string): RoutePath {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
+  if (cleaned.startsWith('/blog/')) {
+    const slug = cleaned.slice('/blog/'.length);
+    return BLOG_POSTS.some((post) => post.slug === slug) ? (cleaned as RoutePath) : '/blog';
+  }
   return VALID_PATHS.has(cleaned as RoutePath) ? (cleaned as RoutePath) : '/';
 }
 
@@ -112,6 +116,14 @@ export default function App({ initialPath }: { initialPath?: RoutePath } = {}) {
       case '/refund-policy':
         return <LegalPages page="refund" />;
       default:
+        if (currentPath.startsWith('/blog/')) {
+          return (
+            <BlogPage
+              onNavigate={navigate}
+              initialSlug={currentPath.slice('/blog/'.length)}
+            />
+          );
+        }
         return <HomePage onNavigate={navigate} />;
     }
   };

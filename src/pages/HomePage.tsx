@@ -317,7 +317,7 @@ export default function HomePage({onNavigate}: HomePageProps) {
           {featuredPosts.map((post) => (
             <a
               key={post.slug}
-              href={`/blog?article=${post.slug}`}
+              href={`/blog/${post.slug}`}
               className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col hover:border-blue-300 transition-colors"
             >
               <div className="aspect-[4/3] bg-slate-100 border-b border-slate-200 overflow-hidden">

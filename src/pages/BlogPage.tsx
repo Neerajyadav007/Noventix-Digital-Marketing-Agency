@@ -5,6 +5,7 @@ import ImageWithFallback from '../components/ImageWithFallback';
 
 interface BlogPageProps {
   onNavigate: (path: RoutePath) => void;
+  initialSlug?: string;
 }
 
 const CATEGORIES = [
@@ -12,20 +13,23 @@ const CATEGORIES = [
   ...Array.from(new Set(BLOG_POSTS.map((post) => post.category))),
 ];
 
-export default function BlogPage({onNavigate}: BlogPageProps) {
+export default function BlogPage({onNavigate, initialSlug}: BlogPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const [activeSlug, setActiveSlug] = useState<string | null>(initialSlug ?? null);
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
 
   useEffect(() => {
-    const slug = new URLSearchParams(window.location.search).get('article');
+    if (initialSlug) return;
+    const pathSlug = window.location.pathname.replace(/\/+$/, '').split('/').pop();
+    const querySlug = new URLSearchParams(window.location.search).get('article');
+    const slug = pathSlug && pathSlug !== 'blog' ? pathSlug : querySlug;
     if (slug && BLOG_POSTS.some((post) => post.slug === slug)) {
       setActiveSlug(slug);
     }
-  }, []);
+  }, [initialSlug]);
 
   const openArticle = (slug: string) => {
-    window.history.pushState({}, '', `/blog?article=${slug}`);
+    window.history.pushState({}, '', `/blog/${slug}`);
     setActiveSlug(slug);
   };
 
@@ -35,9 +39,20 @@ export default function BlogPage({onNavigate}: BlogPageProps) {
   };
 
   const activePost: BlogPost | undefined = BLOG_POSTS.find((p) => p.slug === activeSlug);
+  const relatedPosts = activePost
+    ? BLOG_POSTS.filter(
+        (post) => post.slug !== activePost.slug && post.category === activePost.category,
+      )
+        .concat(
+          BLOG_POSTS.filter(
+            (post) => post.slug !== activePost.slug && post.category !== activePost.category,
+          ),
+        )
+        .slice(0, 2)
+    : [];
 
   const handleCopyShare = async (slug: string) => {
-    const shareUrl = `${window.location.origin}/blog?article=${slug}`;
+    const shareUrl = `${window.location.origin}/blog/${slug}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopiedSlug(slug);
@@ -116,6 +131,23 @@ export default function BlogPage({onNavigate}: BlogPageProps) {
           ))}
         </div>
 
+        <section className="border-t border-slate-200 pt-6 space-y-3">
+          <h2 className="font-display text-xl font-bold text-slate-900">Keep reading</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {relatedPosts.map((post) => (
+              <button
+                key={post.slug}
+                type="button"
+                onClick={() => openArticle(post.slug)}
+                className="bg-white border border-slate-200 rounded-lg p-4 text-left hover:border-blue-300 cursor-pointer"
+              >
+                <span className="text-xs text-slate-500">{post.category}</span>
+                <span className="block mt-1 text-sm font-semibold text-slate-900">{post.title}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h3 className="font-display text-lg font-bold text-slate-900">
@@ -155,7 +187,7 @@ export default function BlogPage({onNavigate}: BlogPageProps) {
       <div className="max-w-3xl space-y-3">
         <p className="text-sm font-medium text-blue-700">Noventix Journal</p>
         <h1 className="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold tracking-tight text-slate-900">
-          Practical guides for restaurant and local business owners
+          Practical guides for digital marketing, websites and local business
         </h1>
         <p className="text-base text-slate-600 leading-relaxed">
           Practical guides on digital marketing, QR menus, websites, applications and automation.
