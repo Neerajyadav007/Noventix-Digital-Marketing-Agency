@@ -1,2 +1,5 @@
+# Blog articles are prerendered into nested index.html files.
+/blog/:slug  /blog/:slug/index.html  200
+
 # Canonical host: the www subdomain currently returns 404, so send it to the working host.
 https://www.noventix.netlify.app/*  https://noventix.netlify.app/:splat  301!
