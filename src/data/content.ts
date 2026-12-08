@@ -82,9 +82,9 @@ export const ROUTE_META: Record<
       'Hi Noventix, I read your pilot case studies and want to explore similar results for my outlet.',
   },
   '/blog': {
-    title: 'Blog — Noventix',
+    title: 'Blog — Noventix Guides',
     description:
-      'Practical notes for restaurant owners on Google reviews, QR menus and table ordering from Noventix.',
+      'Practical guides on digital marketing, QR menus, websites, applications and automation from Noventix.',
     whatsappMessage:
       'Hi Noventix, I read one of your blog guides and had a quick question for your team.',
   },
@@ -388,7 +388,14 @@ export const CASE_STUDIES: CaseStudyItem[] = [
 
 export interface BlogPost {
   slug: string;
-  category: 'Google Reviews' | 'QR Menus' | 'Local Marketing';
+  category:
+    | 'Google Reviews'
+    | 'QR Menus'
+    | 'Local Marketing'
+    | 'Digital Marketing'
+    | 'Web Development'
+    | 'App Development'
+    | 'Automation';
   title: string;
   excerpt: string;
   readTime: string;
@@ -465,9 +472,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'qr-menu-vs-printed-menu-cost-india',
     category: 'QR Menus',
-    title: 'QR Menu vs Printed Menu: Real Annual Costs for a 15-Table Cafe in India',
+    title: 'QR Menu vs Printed Menu: What Changes for a Cafe',
     excerpt:
-      'A realistic rupee-by-rupee breakdown of printing menus every quarter versus running a fast mobile QR menu.',
+      'A plain look at printed menus, digital updates and keeping paper for guests who prefer it.',
     readTime: '5 min read',
     publishedDate: 'October 2026',
     image: IMAGES.heroQr,
@@ -493,6 +500,167 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'what-is-digital-marketing',
+    category: 'Digital Marketing',
+    title: 'What is digital marketing, really?',
+    excerpt:
+      'A plain-language guide to search, social, ads and the website that turns attention into enquiries.',
+    readTime: '3 min read',
+    publishedDate: 'December 2026',
+    image: IMAGES.studioWorkspace,
+    imageAlt: 'Noventix team reviewing local search and ad campaign work',
+    sections: [
+      {
+        heading: 'It is about being found and chosen',
+        paragraphs: [
+          'Digital marketing covers the ways a business gets in front of people online and gives them a reason to get in touch. For a local business that usually means search, maps, social, ads and a website that works on a phone.',
+        ],
+      },
+      {
+        heading: 'The channels that matter most',
+        paragraphs: [
+          'Google Business Profile and local search catch people nearby. Social media keeps you visible between visits. Ads can bring enquiries sooner. A clear website turns that attention into a call or WhatsApp message.',
+        ],
+      },
+      {
+        heading: 'Start with one thing',
+        paragraphs: [
+          'You do not need every channel at once. Pick the one that fixes the biggest gap first, then add the next when it is working.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'what-is-a-qr-menu',
+    category: 'QR Menus',
+    title: 'What is a QR menu?',
+    excerpt:
+      'How a table QR opens a menu in the phone browser, and where it fits alongside printed menus.',
+    readTime: '3 min read',
+    publishedDate: 'December 2026',
+    image: IMAGES.heroQr,
+    imageAlt: 'Tabletop QR menu standee on a cafe table',
+    sections: [
+      {
+        heading: 'A menu that opens in the browser',
+        paragraphs: [
+          'A QR menu is a digital menu reached by scanning a code on the table. It opens in the phone browser, so guests do not need to download an app or create an account.',
+        ],
+      },
+      {
+        heading: 'More than a menu',
+        paragraphs: [
+          'On plans that include ordering, guests can send orders to the counter dashboard. Every guest can also be invited to leave a Google review, with low ratings routed privately to the manager.',
+        ],
+      },
+      {
+        heading: 'You can keep the printed menu',
+        paragraphs: [
+          'The QR menu can sit alongside your printed menu while guests get used to it. You do not have to remove paper on day one.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'website-development-guide',
+    category: 'Web Development',
+    title: 'Website development: what to expect',
+    excerpt:
+      'A short guide to planning, building and launching a website for a local business.',
+    readTime: '4 min read',
+    publishedDate: 'December 2026',
+    image: IMAGES.caseBistro,
+    imageAlt: 'Restaurant interior used as a website design reference',
+    sections: [
+      {
+        heading: 'Start with the job the site must do',
+        paragraphs: [
+          'Before choosing colours or layouts, decide what a visitor should do: call, message on WhatsApp, book or read your services. Every page should make that step obvious.',
+        ],
+      },
+      {
+        heading: 'Design for the phone first',
+        paragraphs: [
+          'Most local searches happen on a phone. A clear mobile layout, readable text and quick-loading pages matter more than decorative effects.',
+        ],
+      },
+      {
+        heading: 'Launch is not the end',
+        paragraphs: [
+          'Keep service details, prices and contact links up to date. A small, accurate website beats a large one that says the wrong thing.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'application-development-guide',
+    category: 'App Development',
+    title: 'Application development: where to start',
+    excerpt:
+      'How to decide whether a custom application is worth building for your team.',
+    readTime: '4 min read',
+    publishedDate: 'December 2026',
+    image: IMAGES.caseRoastery,
+    imageAlt: 'Cafe counter used as an application design reference',
+    sections: [
+      {
+        heading: 'Name the repeated task',
+        paragraphs: [
+          'A custom application earns its place when the same task happens every day and no off-the-shelf tool fits. Write the task down in one sentence before talking about features.',
+        ],
+      },
+      {
+        heading: 'Scope the smallest useful version',
+        paragraphs: [
+          'Agree on the first version together: who uses it, what it must do and what can wait. A small version that gets used teaches you more than a large one that does not.',
+        ],
+      },
+      {
+        heading: 'Build, test, hand over',
+        paragraphs: [
+          'We plan the work, build and test it, then hand it over with clear instructions. Your team should know how to use it before launch day.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'automation-for-small-teams',
+    category: 'Automation',
+    title: 'Automation for small teams',
+    excerpt:
+      'Find the repetitive steps in your day and let software handle them.',
+    readTime: '3 min read',
+    publishedDate: 'December 2026',
+    image: IMAGES.caseBistro,
+    imageAlt: 'Busy restaurant table used as a workflow reference',
+    sections: [
+      {
+        heading: 'Look for the same step every day',
+        paragraphs: [
+          'Automation works best on tasks that repeat: copying details between tools, sending the same reply, or chasing a status update. Start by listing those steps.',
+        ],
+      },
+      {
+        heading: 'Connect the tools you already use',
+        paragraphs: [
+          'You often do not need a new system. A workflow can join the tools your team already opens every morning and remove the copy-paste between them.',
+        ],
+      },
+      {
+        heading: 'Keep a human in the loop',
+        paragraphs: [
+          'Automate the routine part, not the judgement. A person should still review anything sensitive before it is sent or published.',
+        ],
+      },
+    ],
+  },
+];
+
+export const HOME_BLOG_SLUGS = [
+  'what-is-digital-marketing',
+  'what-is-a-qr-menu',
+  'website-development-guide',
 ];
 
 export const HOME_FAQS = [

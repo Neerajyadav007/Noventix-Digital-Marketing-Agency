@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {ArrowLeft, ArrowRight, Check, Share2} from 'lucide-react';
 import {BLOG_POSTS, buildWhatsAppLink, type BlogPost, type RoutePath} from '../data/content';
 import ImageWithFallback from '../components/ImageWithFallback';
@@ -7,12 +7,32 @@ interface BlogPageProps {
   onNavigate: (path: RoutePath) => void;
 }
 
-const CATEGORIES = ['All', 'Google Reviews', 'QR Menus', 'Local Marketing'] as const;
+const CATEGORIES = [
+  'All',
+  ...Array.from(new Set(BLOG_POSTS.map((post) => post.category))),
+];
 
 export default function BlogPage({onNavigate}: BlogPageProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('article');
+    if (slug && BLOG_POSTS.some((post) => post.slug === slug)) {
+      setActiveSlug(slug);
+    }
+  }, []);
+
+  const openArticle = (slug: string) => {
+    window.history.pushState({}, '', `/blog?article=${slug}`);
+    setActiveSlug(slug);
+  };
+
+  const closeArticle = () => {
+    window.history.pushState({}, '', '/blog');
+    setActiveSlug(null);
+  };
 
   const activePost: BlogPost | undefined = BLOG_POSTS.find((p) => p.slug === activeSlug);
 
@@ -32,7 +52,7 @@ export default function BlogPage({onNavigate}: BlogPageProps) {
       <article className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 md:pt-14 pb-12 space-y-8">
         <button
           type="button"
-          onClick={() => setActiveSlug(null)}
+          onClick={closeArticle}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -99,19 +119,19 @@ export default function BlogPage({onNavigate}: BlogPageProps) {
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h3 className="font-display text-lg font-bold text-slate-900">
-              Want this review &amp; QR menu flow running at your outlet?
+              Want help putting this into practice?
             </h3>
             <p className="text-sm text-slate-600">
-              Test our sample restaurant demo or book a 15-minute setup call.
+              See our services or book a short call to talk through your business.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => onNavigate('/demo')}
+              onClick={() => onNavigate('/services')}
               className="px-4 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg whitespace-nowrap cursor-pointer"
             >
-              See Live Demo
+              See Services
             </button>
             <button
               type="button"
@@ -138,7 +158,7 @@ export default function BlogPage({onNavigate}: BlogPageProps) {
           Practical guides for restaurant and local business owners
         </h1>
         <p className="text-base text-slate-600 leading-relaxed">
-          Plain-language playbooks on earning compliant Google reviews, handling low ratings, and lowering dining room costs.
+          Practical guides on digital marketing, QR menus, websites, applications and automation.
         </p>
       </div>
 
@@ -202,7 +222,7 @@ export default function BlogPage({onNavigate}: BlogPageProps) {
               <div className="px-6 pb-6 pt-3 border-t border-slate-100">
                 <button
                   type="button"
-                  onClick={() => setActiveSlug(post.slug)}
+                  onClick={() => openArticle(post.slug)}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800 cursor-pointer"
                 >
                   <span>Read article</span>

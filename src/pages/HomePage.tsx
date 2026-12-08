@@ -1,8 +1,10 @@
 import {useState} from 'react';
 import {ArrowRight, AppWindow, Check, ChevronDown, Code2, Megaphone, MessageCircle, QrCode, Workflow} from 'lucide-react';
 import {
+  BLOG_POSTS,
   BRAND,
   CASE_STUDIES,
+  HOME_BLOG_SLUGS,
   HOME_FAQS,
   HOME_SERVICES,
   IMAGES,
@@ -25,6 +27,7 @@ const serviceIcons = {
 
 export default function HomePage({onNavigate}: HomePageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const featuredPosts = BLOG_POSTS.filter((post) => HOME_BLOG_SLUGS.includes(post.slug));
 
   return (
     <div className="space-y-20 pb-8">
@@ -289,7 +292,63 @@ export default function HomePage({onNavigate}: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. FAQ + Final Conversion Section */}
+      {/* 5. From the blog */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+              From the blog
+            </h2>
+            <p className="text-base text-slate-600">
+              Short guides on digital marketing, QR menus, websites, applications and automation.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('/blog')}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800 whitespace-nowrap cursor-pointer"
+          >
+            <span>View all guides</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {featuredPosts.map((post) => (
+            <a
+              key={post.slug}
+              href={`/blog?article=${post.slug}`}
+              className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col hover:border-blue-300 transition-colors"
+            >
+              <div className="aspect-[4/3] bg-slate-100 border-b border-slate-200 overflow-hidden">
+                <ImageWithFallback
+                  src={post.image}
+                  alt={post.imageAlt}
+                  fallbackLabel={post.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-6 space-y-2 flex-1">
+                <p className="text-xs text-slate-500">
+                  {post.category} &middot; {post.readTime}
+                </p>
+                <h3 className="font-display text-lg font-bold text-slate-900 leading-snug">
+                  {post.title}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed">{post.excerpt}</p>
+              </div>
+              <div className="px-6 pb-6 pt-2">
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700">
+                  Read article
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. FAQ + Final Conversion Section */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-6">
