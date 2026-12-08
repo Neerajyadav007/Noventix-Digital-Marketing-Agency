@@ -50,6 +50,16 @@ export default function ServicesPage({onNavigate}: ServicesPageProps) {
             key={service.number}
             className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between space-y-6"
           >
+            <div className="aspect-[16/9] overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+              <ImageWithFallback
+                src={service.image}
+                alt={service.imageAlt}
+                fallbackLabel={service.title}
+                loading="eager"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
             <div className="space-y-4">
               <div className="space-y-1">
                 <p className="text-xs font-medium text-slate-500">

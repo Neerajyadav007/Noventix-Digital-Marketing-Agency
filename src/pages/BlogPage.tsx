@@ -116,6 +116,7 @@ export default function BlogPage({onNavigate, initialSlug}: BlogPageProps) {
             src={activePost.image}
             alt={activePost.imageAlt}
             fallbackLabel={activePost.title}
+            loading="eager"
             className="w-full h-full object-cover"
           />
         </div>
@@ -238,6 +239,7 @@ export default function BlogPage({onNavigate, initialSlug}: BlogPageProps) {
                     src={post.image}
                     alt={post.imageAlt}
                     fallbackLabel={post.title}
+                    loading="eager"
                     className="w-full h-full object-cover"
                   />
                 </div>

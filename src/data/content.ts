@@ -34,6 +34,13 @@ export const IMAGES = {
   caseBistro: '/src/assets/images/case_study_bistro_1796578182590.jpg',
   caseRoastery: '/src/assets/images/case_study_roastery_1796578182426.jpg',
   blogReviews: '/src/assets/images/blog_restaurant_reviews_1796578182966.jpg',
+  socialMedia: '/src/assets/images/social-media.png',
+  googleRatings: '/src/assets/images/google-ratings.png',
+  webDevelopment: '/src/assets/images/web-development.png',
+  appDevelopment: '/src/assets/images/app-development.png',
+  automation: '/src/assets/images/automation.png',
+  qrMenu: '/src/assets/images/qr-menu.png',
+  caseStudyTemplate: '/src/assets/images/case-study-template.png',
 };
 
 export const ROUTE_META: Record<
@@ -257,6 +264,8 @@ export interface ServiceItem {
   description: string;
   included: string[];
   outcome: string;
+  image: string;
+  imageAlt: string;
 }
 
 export const AGENCY_SERVICES: ServiceItem[] = [
@@ -273,6 +282,8 @@ export const AGENCY_SERVICES: ServiceItem[] = [
       'Monthly call, direction-click, and discovery report',
     ],
     outcome: 'More map-pack calls and direction taps without paying per click.',
+    image: IMAGES.googleRatings,
+    imageAlt: 'Graphic with five gold stars representing Google reviews',
   },
   {
     number: '02',
@@ -287,6 +298,8 @@ export const AGENCY_SERVICES: ServiceItem[] = [
       'Creator/food-blogger coordination in your city',
     ],
     outcome: 'Steady local awareness that turns profile visits into weekend bookings.',
+    image: IMAGES.socialMedia,
+    imageAlt: 'Graphic of three social media post cards',
   },
   {
     number: '03',
@@ -301,6 +314,8 @@ export const AGENCY_SERVICES: ServiceItem[] = [
       'Zero markups—you pay Meta/Google directly from your card',
     ],
     outcome: 'Predictable daily inquiries with clear cost-per-conversation tracking.',
+    image: IMAGES.socialMedia,
+    imageAlt: 'Graphic of social media post cards representing paid social campaigns',
   },
   {
     number: '04',
@@ -315,6 +330,8 @@ export const AGENCY_SERVICES: ServiceItem[] = [
       'Analytics tracking for button clicks and form leads',
     ],
     outcome: 'A clear front door that answers what you do and how to contact you.',
+    image: IMAGES.webDevelopment,
+    imageAlt: 'Graphic of a browser window representing website development',
   },
   {
     number: '05',
@@ -329,6 +346,8 @@ export const AGENCY_SERVICES: ServiceItem[] = [
       'Basic SEO setup',
     ],
     outcome: 'A website that answers what you do and how to reach you.',
+    image: IMAGES.webDevelopment,
+    imageAlt: 'Graphic of a browser window representing website development',
   },
   {
     number: '06',
@@ -338,6 +357,8 @@ export const AGENCY_SERVICES: ServiceItem[] = [
       'We scope, build and test applications that fit how your team actually works.',
     included: ['Scope and planning', 'Build and testing', 'Launch and handover'],
     outcome: 'One place for the work your team does every day.',
+    image: IMAGES.appDevelopment,
+    imageAlt: 'Graphic of a phone with an app grid representing application development',
   },
   {
     number: '07',
@@ -347,6 +368,8 @@ export const AGENCY_SERVICES: ServiceItem[] = [
       'We review your process and set up automations for the repetitive parts of it.',
     included: ['Process review', 'Workflow setup', 'Handover and support'],
     outcome: 'Fewer manual steps between an enquiry and a reply.',
+    image: IMAGES.automation,
+    imageAlt: 'Graphic of connected boxes representing an automated workflow',
   },
 ];
 
@@ -374,8 +397,8 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     engagement: 'TODO',
     client: 'Restaurant case study',
     headlineMetric: 'TODO: real result',
-    image: IMAGES.caseBistro,
-    imageAlt: 'Cafe table with a QR menu standee',
+    image: IMAGES.caseStudyTemplate,
+    imageAlt: 'Graphic showing the five parts of a case study template',
     problem: 'TODO: what was going wrong before the QR menu and marketing work.',
     solution: 'TODO: the menu, table QR codes, alerts and any marketing work that was set up.',
     outcomes: [
@@ -415,8 +438,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'Why review gating is against Google policy, and the simple table-side feedback flow that invites every guest to review.',
     readTime: '4 min read',
     publishedDate: 'November 2026',
-    image: IMAGES.blogReviews,
-    imageAlt: 'Cafe manager reading customer review feedback on smartphone',
+    image: IMAGES.googleRatings,
+    imageAlt: 'Graphic with five gold stars and the words Google reviews',
     sections: [
       {
         heading: 'Why "Only Send Happy Guests to Google" Backfires',
@@ -447,8 +470,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'Future diners read your replies to bad reviews more closely than your 5-star praise. Use these short, grounded templates.',
     readTime: '3 min read',
     publishedDate: 'November 2026',
-    image: IMAGES.caseBistro,
-    imageAlt: 'Restaurant dining room during busy evening service',
+    image: IMAGES.googleRatings,
+    imageAlt: 'Graphic with five gold stars representing Google reviews',
     sections: [
       {
         heading: 'Remember Who You Are Writing For',
@@ -478,8 +501,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'A plain look at printed menus, digital updates and keeping paper for guests who prefer it.',
     readTime: '5 min read',
     publishedDate: 'October 2026',
-    image: IMAGES.heroQr,
-    imageAlt: 'Acrylic QR table standee beside masala chai and toast on wooden cafe table',
+    image: IMAGES.qrMenu,
+    imageAlt: 'Graphic showing a QR code on a phone screen',
     sections: [
       {
         heading: 'The Hidden Cost of Paper Menus',
@@ -571,8 +594,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'A short guide to planning, building and launching a website for a local business.',
     readTime: '4 min read',
     publishedDate: 'December 2026',
-    image: IMAGES.caseBistro,
-    imageAlt: 'Restaurant interior used as a website design reference',
+    image: IMAGES.webDevelopment,
+    imageAlt: 'Graphic of a browser window representing website development',
     sections: [
       {
         heading: 'Start with the job the site must do',
@@ -602,8 +625,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'How to decide whether a custom application is worth building for your team.',
     readTime: '4 min read',
     publishedDate: 'December 2026',
-    image: IMAGES.caseRoastery,
-    imageAlt: 'Cafe counter used as an application design reference',
+    image: IMAGES.appDevelopment,
+    imageAlt: 'Graphic of a phone with an app grid representing application development',
     sections: [
       {
         heading: 'Name the repeated task',
@@ -633,8 +656,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'Find the repetitive steps in your day and let software handle them.',
     readTime: '3 min read',
     publishedDate: 'December 2026',
-    image: IMAGES.caseBistro,
-    imageAlt: 'Busy restaurant table used as a workflow reference',
+    image: IMAGES.automation,
+    imageAlt: 'Graphic of connected boxes representing an automated workflow',
     sections: [
       {
         heading: 'Look for the same step every day',

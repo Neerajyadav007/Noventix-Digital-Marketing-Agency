@@ -325,6 +325,7 @@ export default function HomePage({onNavigate}: HomePageProps) {
                   src={post.image}
                   alt={post.imageAlt}
                   fallbackLabel={post.title}
+                  loading="eager"
                   className="w-full h-full object-cover"
                 />
               </div>
