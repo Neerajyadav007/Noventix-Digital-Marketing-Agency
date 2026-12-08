@@ -132,7 +132,7 @@ export default function App({ initialPath }: { initialPath?: RoutePath } = {}) {
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <Navbar currentPath={currentPath} onNavigate={navigate} />
       <main className="flex-1">{renderPage()}</main>
-      <Footer onNavigate={navigate} />
+      <Footer />
       <div className="fixed bottom-4 right-4 z-40 flex items-center gap-2">
         <NoventixChatbot currentPath={currentPath} onNavigate={navigate} />
         <WhatsAppFloat currentPath={currentPath} />
