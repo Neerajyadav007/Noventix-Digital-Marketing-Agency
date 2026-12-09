@@ -1,0 +1,30 @@
+# Noventix
+
+Noventix is a digital services company based in Jaipur, India. We build websites and applications, set up automation for repetitive work, and provide digital marketing for local businesses in India. We also offer a QR menu system for restaurants, cafes and cloud kitchens.
+
+## Contact
+- Website: https://noventix.netlify.app
+- Email: work.neeraj77@gmail.com
+- WhatsApp: +91 96256 07864
+- Service area: Jaipur
+
+## Key pages
+- Home: https://noventix.netlify.app/
+- Services: https://noventix.netlify.app/services
+- QR menu system: https://noventix.netlify.app/qr-menu
+- Pricing: https://noventix.netlify.app/pricing
+- Live demo: https://noventix.netlify.app/demo
+- About: https://noventix.netlify.app/about
+- Contact: https://noventix.netlify.app/contact
+- Blog: https://noventix.netlify.app/blog
+- Case studies: https://noventix.netlify.app/case-studies
+
+## Services
+- Web development: mobile-first websites with clear contact links.
+- Application development: applications built around a business workflow.
+- Automation: setup for repetitive tasks that slow a team down.
+- Digital marketing: Google Business Profile, social media, ads and local search.
+- QR menu system: digital menu, table ordering, Google review requests and WhatsApp alerts.
+
+## Notes
+Published prices and pilot terms are shown on the pricing page and may change. Case study results are published only with written permission from the business.

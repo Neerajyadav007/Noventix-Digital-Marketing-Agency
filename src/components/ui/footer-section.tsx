@@ -2,7 +2,6 @@
 // Adapted from karaui.kamisama-v0.my.id/components/blocks/footer-section
 
 import {ChevronDown, Send} from 'lucide-react';
-import {motion, useReducedMotion} from 'motion/react';
 import {
   type FormEvent,
   type ReactNode,
@@ -11,15 +10,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import {
-  type ButtonState,
-  StatefulButton,
-} from './footer-section-utils/stateful-button';
-import {
-  EASE_OUT_CSS,
-  SPRING_PRESS,
-} from './footer-section-utils/ease';
-import {useHoverCapable} from './footer-section-utils/use-hover-capable';
+import {type ButtonState, StatefulButton} from './footer-section-utils/stateful-button';
 import {cn} from '../../lib/utils';
 
 export interface FooterLink {
@@ -67,22 +58,16 @@ export function isValidEmail(value: string) {
 }
 
 function SocialLink({social}: {social: FooterSocialLink}) {
-  const reduce = useReducedMotion();
-  const canHover = useHoverCapable();
-  const lift = !reduce && canHover;
   return (
-    <motion.a
+    <a
       href={social.href}
       aria-label={social.label}
       target="_blank"
       rel="noreferrer noopener"
-      whileHover={lift ? {y: -3} : undefined}
-      whileTap={reduce ? undefined : {scale: 0.92}}
-      transition={SPRING_PRESS}
-      className="grid size-9 place-items-center rounded-full border border-border bg-card text-muted-foreground outline-none transition-colors hover:border-border-strong hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-4"
+      className="grid size-9 place-items-center rounded-full border border-border bg-card text-muted-foreground outline-none transition-transform transition-colors duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:text-foreground active:scale-95 motion-reduce:transform-none motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-ring/50 [&_svg]:size-4"
     >
       {social.icon}
-    </motion.a>
+    </a>
   );
 }
 
@@ -114,9 +99,8 @@ function LinkColumn({column}: {column: FooterLinkColumn}) {
       </h3>
       <div
         id={listId}
-        style={{transitionTimingFunction: EASE_OUT_CSS}}
         className={cn(
-          'grid transition-[grid-template-rows,visibility] duration-300 motion-reduce:transition-none @md:visible @md:grid-rows-[1fr]',
+          'grid transition-[grid-template-rows,visibility] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none @md:visible @md:grid-rows-[1fr]',
           open ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]',
         )}
       >

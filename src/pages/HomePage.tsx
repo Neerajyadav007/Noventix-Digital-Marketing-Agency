@@ -141,6 +141,7 @@ export default function HomePage({onNavigate}: HomePageProps) {
                   </div>
                   <h3 className="font-display text-2xl font-bold text-slate-900">{service.title}</h3>
                   <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{service.description}</p>
+                  <p className="text-sm text-slate-600 leading-relaxed">{service.detail}</p>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700 pt-1">
                     {service.included.map((item) => (
                       <li key={item} className="flex items-start gap-2">
@@ -191,7 +192,22 @@ export default function HomePage({onNavigate}: HomePageProps) {
         </div>
       </section>
 
-      {/* 3. How we work */}
+      {/* 3. Who we work with */}
+      <section className="bg-slate-50 border-y border-slate-200 py-14">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Who we work with
+          </h2>
+          <p className="text-base text-slate-600 leading-relaxed max-w-3xl">
+            We work with local businesses in India: restaurants, cafes, cloud kitchens, clinics, salons, coaching institutes and retail stores. Some start with a website or an application; others come to us to automate a repeated task or improve their local search presence. If your customers reach you on a phone, the first step is usually the same: make the next action obvious.
+          </p>
+          <p className="text-base text-slate-600 leading-relaxed max-w-3xl">
+            The QR menu system remains available for restaurants that want table QR codes, table ordering and a Google review request for every guest. It can run alongside your marketing work.
+          </p>
+        </div>
+      </section>
+
+      {/* 4. How we work */}
       <section className="bg-white border-y border-slate-200 py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
           <div className="max-w-2xl space-y-2">
@@ -237,7 +253,7 @@ export default function HomePage({onNavigate}: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. Pilot Results & Case Studies */}
+      {/* 5. Case Studies Template */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
@@ -292,7 +308,7 @@ export default function HomePage({onNavigate}: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. From the blog */}
+      {/* 6. From the blog */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="max-w-2xl space-y-2">
@@ -349,7 +365,7 @@ export default function HomePage({onNavigate}: HomePageProps) {
         </div>
       </section>
 
-      {/* 6. FAQ + Final Conversion Section */}
+      {/* 7. FAQ + Final Conversion Section */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-6">

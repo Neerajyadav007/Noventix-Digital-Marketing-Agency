@@ -50,7 +50,7 @@ export const ROUTE_META: Record<
   '/': {
     title: 'Noventix — Web, app and automation services in Jaipur',
     description:
-      'Web development, application development, automation and digital marketing for local businesses in India.',
+      'Noventix builds websites, apps, automation and digital marketing for local businesses in India. Based in Jaipur, we help you pick the right service first.',
     whatsappMessage:
       'Hi Noventix, I want to know about your web, app, automation and marketing services.',
   },
@@ -218,6 +218,7 @@ export interface HomeService {
   id: 'web' | 'app' | 'automation' | 'marketing';
   title: string;
   description: string;
+  detail: string;
   included: string[];
   whatsappMessage: string;
 }
@@ -228,6 +229,8 @@ export const HOME_SERVICES: HomeService[] = [
     title: 'Web development',
     description:
       'Mobile-first websites that answer what you do, what you offer and how to contact you.',
+    detail:
+      'We plan the pages around the questions customers actually ask, then build a layout that works on a phone and keeps contact links within reach.',
     included: ['Page design and build', 'Contact and WhatsApp links', 'Basic SEO setup'],
     whatsappMessage: 'Hi Noventix, I want to know about website development.',
   },
@@ -236,6 +239,8 @@ export const HOME_SERVICES: HomeService[] = [
     title: 'Application development',
     description:
       'Applications built around how your business works, not a template you have to adapt to.',
+    detail:
+      'We agree the first version together: who will use it, what it must do and what can wait. Then we build, test and hand it over with clear instructions.',
     included: ['Scope and planning', 'Build and testing', 'Launch and handover'],
     whatsappMessage: 'Hi Noventix, I want to know about application development.',
   },
@@ -244,6 +249,8 @@ export const HOME_SERVICES: HomeService[] = [
     title: 'Automation',
     description:
       'Set up the repetitive steps that slow your team down, so they can spend time with customers.',
+    detail:
+      'We start with the tasks your team repeats every day, connect the tools you already use and leave a person in charge of anything sensitive.',
     included: ['Process review', 'Workflow setup', 'Handover and support'],
     whatsappMessage: 'Hi Noventix, I want to know about automation for my business.',
   },
@@ -252,6 +259,8 @@ export const HOME_SERVICES: HomeService[] = [
     title: 'Digital marketing',
     description:
       'Google Business Profile, social media, ads and local search for businesses that want more enquiries.',
+    detail:
+      'You do not need every channel at once. We start with the gap that matters most, then add the next channel when the first one is working.',
     included: ['Google Business Profile', 'Social media and ads', 'Monthly reporting'],
     whatsappMessage: 'Hi Noventix, I want to know about your digital marketing services.',
   },
