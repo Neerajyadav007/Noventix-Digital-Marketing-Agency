@@ -260,6 +260,7 @@ export function FooterSection({
     <footer
       className={cn('@container w-full border-t border-border text-foreground', className)}
     >
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
       <div
         className={cn(
           'grid gap-8 py-10 @xl:grid-cols-2 @xl:gap-x-10',
@@ -324,6 +325,7 @@ export function FooterSection({
           ))}
           {themeToggle ? <div className="flex items-center">{themeToggle}</div> : null}
         </div>
+      </div>
       </div>
     </footer>
   );
