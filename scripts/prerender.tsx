@@ -42,6 +42,7 @@ function applyRouteMeta(html: string, route: RoutePath): string {
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(meta.title)}</title>`)
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, (_m, p: string) => `${p}${escapeHtml(meta.description)}"`)
     .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, (_m, p: string) => `${p}${canonical}"`)
+    .replace(/(<link\s+rel="alternate"\s+hreflang="en"\s+href=")[^"]*(")/, (_m, p: string) => `${p}${canonical}"`)
     .replace(/(<meta\s+property="og:title"\s+content=")[^"]*(")/, (_m, p: string) => `${p}${escapeHtml(meta.title)}"`)
     .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/, (_m, p: string) => `${p}${escapeHtml(meta.description)}"`)
     .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/, (_m, p: string) => `${p}${canonical}"`)
