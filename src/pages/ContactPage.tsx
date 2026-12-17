@@ -111,10 +111,10 @@ export default function ContactPage() {
 
         <a
           href={`mailto:${BRAND.email}`}
-          className="bg-white border border-slate-200 hover:border-blue-400 rounded-xl p-5 flex items-start gap-3.5 transition-colors"
+          className="bg-white border border-slate-200 hover:border-blue-400 rounded-xl p-5 flex items-start gap-3.5 transition-colors overflow-hidden min-w-0"
         >
           <Mail className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" aria-hidden="true" />
-          <div>
+          <div className="min-w-0">
             <p className="text-sm font-bold text-slate-900">Email</p>
             <p className="text-sm text-blue-700 font-medium mt-0.5 break-all">{BRAND.email}</p>
             <p className="text-xs text-slate-500 mt-1">Send menus, briefs, or partnership notes</p>
