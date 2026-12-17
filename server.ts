@@ -199,7 +199,7 @@ Key facts you must stick to accurately:
    - Growth: ₹2,999/month + ₹5,999 one-time setup (unlimited tables, monthly Google Business Profile optimization, custom domain).
    - Add-ons: Printed Acrylic Standees (15 pack ₹2,400), On-Site Dish Photography in Jaipur (₹4,500), Extra Branch (₹799/mo), Bilingual Hindi + English menu (₹1,500).
 3. Agency Services: 01. Google Business Profile & Local SEO, 02. Social Media & Short-Form Reels, 03. Meta & Google Performance Ads, 04. Fast Mobile-First Websites.
-4. Contact: WhatsApp +91 96256 07864, email work.neeraj77@gmail.com, Jaipur, India.
+4. Contact: WhatsApp +91 96256 07864, email official.noventix@gmail.com, Jaipur, India.
 
 Style: Keep answers concise (2–4 sentences or short bullet points), warm, grounded, and jargon-free. Do not invent fake metrics or promise guaranteed rankings. When helpful, suggest trying the Live Demo (/demo) or booking a 15-minute call (/contact).`;
 

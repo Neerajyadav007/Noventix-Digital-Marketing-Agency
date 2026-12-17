@@ -18,7 +18,7 @@ export const BRAND = {
   domain: 'noventix.netlify.app',
   appUrl: 'app.noventix.in',
   menuUrl: 'menu.noventix.in',
-  email: 'work.neeraj77@gmail.com',
+  email: 'official.noventix@gmail.com',
   whatsappNumber: '9625607864',
   whatsappDisplay: '+91 96256 07864',
   city: 'Jaipur',
@@ -28,6 +28,7 @@ export const BRAND = {
 };
 
 export const IMAGES = {
+  logo: '/src/assets/images/logo.png',
   heroQr: '/src/assets/images/hero_restaurant_qr_1796578181892.jpg',
   studioWorkspace: '/src/assets/images/agency_studio_workspace_1796578181422.jpg',
   founderPortrait: '/src/assets/images/founder_portrait_studio_1796578182528.jpg',

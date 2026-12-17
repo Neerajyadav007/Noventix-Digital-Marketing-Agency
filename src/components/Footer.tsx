@@ -1,6 +1,6 @@
 import {Facebook, Instagram, Linkedin} from 'lucide-react';
 import FooterSection from './ui/footer-section';
-import {BRAND, buildWhatsAppLink} from '../data/content';
+import {BRAND, IMAGES, buildWhatsAppLink} from '../data/content';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -10,8 +10,17 @@ export default function Footer() {
       className="mt-20 bg-white"
       year={CURRENT_YEAR}
       logo={
-        <a href="/" className="font-display text-xl font-bold tracking-tight text-foreground">
-          {BRAND.name}
+        <a href="/" className="flex items-center gap-2.5">
+          <img
+            src={IMAGES.logo}
+            alt="Noventix logo"
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-full"
+          />
+          <span className="font-display text-xl font-bold tracking-tight text-foreground">
+            {BRAND.name}
+          </span>
         </a>
       }
       tagline={`Web development, application development, automation and digital marketing for local businesses in India. Based in ${BRAND.city}.`}
