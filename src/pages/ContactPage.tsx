@@ -116,7 +116,7 @@ export default function ContactPage() {
           <Mail className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" aria-hidden="true" />
           <div>
             <p className="text-sm font-bold text-slate-900">Email</p>
-            <p className="text-sm text-blue-700 font-medium mt-0.5">{BRAND.email}</p>
+            <p className="text-sm text-blue-700 font-medium mt-0.5 break-all">{BRAND.email}</p>
             <p className="text-xs text-slate-500 mt-1">Send menus, briefs, or partnership notes</p>
           </div>
         </a>
